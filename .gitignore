@@ -1,0 +1,17 @@
+# Independent sibling projects
+/clean-code-checker/
+/cost-time-estimator/
+/palette-studio/
+/techstack-advisor/
+/video-compressor/
+/vuln-scanner/
+
+# Local tooling and reconstruction helpers
+/.claude/
+/_ct_*
+/_nav-verify.html
+/orchestrate-techstack.sh
+
+# Runtime artifacts
+/node_modules/
+*.log

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semantica — Component gallery</title>
+  <meta name="description" content="A reference gallery of every Semantica component: navigation, overlays, feedback, data display, form components, and media." />
+  <link rel="stylesheet" href="dist/semantica.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <a href="index.html">Semantica</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#media">Media</a></li>
+      </ul>
+    </nav>
+    <button type="button" data-variant="ghost" data-size="sm" id="theme-toggle" aria-label="Toggle color theme">
+      <span aria-hidden="true" id="theme-icon">🌙</span> Theme
+    </button>
+  </header>
+
+  <main id="main">
+    <section>
+      <p><a href="index.html">← Back to overview</a></p>
+      <h1>Component gallery</h1>
+      <p class="text-lg text-muted">Every opt-in component, built on semantic HTML and native platform features. View source to see the markup — most components need zero JavaScript.</p>
+    </section>
+
+    <!-- ============================ NAVIGATION ============================ -->
+    <section id="navigation">
+      <h2>Navigation &amp; wayfinding</h2>
+
+      <h3>Pagination</h3>
+      <nav class="pagination" aria-label="Pagination">
+        <ul>
+          <li><a href="#navigation" data-nav aria-disabled="true">‹ Prev</a></li>
+          <li><a href="#navigation" aria-current="page">1</a></li>
+          <li><a href="#navigation">2</a></li>
+          <li><a href="#navigation">3</a></li>
+          <li><span data-ellipsis>…</span></li>
+          <li><a href="#navigation">12</a></li>
+          <li><a href="#navigation" data-nav>Next ›</a></li>
+        </ul>
+      </nav>
+
+      <h3>Breadcrumb</h3>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#navigation">Docs</a></li>
+          <li><a href="#navigation">Components</a></li>
+          <li><span aria-current="page">Pagination</span></li>
+        </ol>
+      </nav>
+      <nav class="breadcrumb" data-separator="slash" aria-label="Breadcrumb (slash)">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#navigation">Library</a></li>
+          <li><span aria-current="page">Tokens</span></li>
+        </ol>
+      </nav>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li data-state="done">Account</li>
+        <li data-state="current">Profile</li>
+        <li data-state="todo">Billing</li>
+        <li data-state="todo">Review</li>
+      </ol>
+
+      <h4 class="text-muted">Vertical</h4>
+      <ol class="steps" data-orient="vertical">
+        <li data-state="done">Order placed</li>
+        <li data-state="done">Payment confirmed</li>
+        <li data-state="current">Preparing shipment</li>
+        <li data-state="todo">Delivered</li>
+      </ol>
+
+      <h3>Toolbar</h3>
+      <div class="toolbar" role="toolbar" aria-label="Text formatting">
+        <div role="group" aria-label="History">
+          <button type="button" data-variant="ghost" data-size="sm" aria-label="Undo">↶</button>
+          <button type="button" data-variant="ghost" data-size="sm" aria-label="Redo">↷</button>
+        </div>
+        <span role="separator"></span>
+        <div role="group" aria-label="Style">
+          <button type="button" data-variant="ghost" data-size="sm" aria-label="Bold"><strong>B</strong></button>
+          <button type="button" data-variant="ghost" data-size="sm" aria-label="Italic"><em>I</em></button>
+          <button type="button" data-variant="ghost" data-size="sm" aria-label="Underline"><u>U</u></button>
+        </div>
+        <span role="separator"></span>
+        <div role="group" aria-label="Insert">
+          <button type="button" data-variant="ghost" data-size="sm">Link</button>
+          <button type="button" data-variant="ghost" data-size="sm">Image</button>
+        </div>
+        <div role="group" data-align="end">
+          <button type="button" data-size="sm">Publish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ OVERLAYS ============================ -->
+    <section id="overlays">
+      <h2>Overlays</h2>
+      <p class="text-muted">Built on the native Popover API and <code>&lt;dialog&gt;</code> — light-dismiss, focus management, and the top layer come from the browser.</p>
+
+      <h3>Dropdown menu</h3>
+      <p class="cluster">
+        <button type="button" data-variant="secondary" popovertarget="menu-1" aria-haspopup="menu">Options ▾</button>
+      </p>
+      <div class="menu" popover id="menu-1" role="menu" aria-label="Options">
+        <div data-label>Account</div>
+        <button type="button" role="menuitem"><span aria-hidden="true">👤</span> Profile</button>
+        <button type="button" role="menuitem"><span aria-hidden="true">⚙️</span> Settings <span data-hint>⌘ ,</span></button>
+        <button type="button" role="menuitem"><span aria-hidden="true">🔔</span> Notifications</button>
+        <hr />
+        <button type="button" role="menuitem" data-variant="danger"><span aria-hidden="true">🗑️</span> Delete account</button>
+      </div>
+
+      <h3>Popover card</h3>
+      <p class="cluster">
+        <button type="button" data-variant="secondary" popovertarget="pop-1">What's this? ⓘ</button>
+      </p>
+      <div class="popover-card" popover id="pop-1">
+        <h4>Keyboard shortcuts</h4>
+        <p>Press <kbd>?</kbd> anywhere to open the full shortcut sheet. Use <kbd>J</kbd> / <kbd>K</kbd> to move between items.</p>
+      </div>
+
+      <h3>Drawer (off-canvas)</h3>
+      <p class="cluster">
+        <button type="button" data-variant="secondary" data-open-drawer="drawer-end">From end →</button>
+        <button type="button" data-variant="secondary" data-open-drawer="drawer-start">← From start</button>
+        <button type="button" data-variant="secondary" data-open-drawer="drawer-bottom">↑ From bottom</button>
+      </p>
+    </section>
+
+    <!-- ============================ FEEDBACK ============================ -->
+    <section id="feedback">
+      <h2>Feedback &amp; status</h2>
+
+      <h3>Toasts</h3>
+      <p class="cluster">
+        <button type="button" data-toast="info">Info</button>
+        <button type="button" data-toast="success" data-variant="success">Success</button>
+        <button type="button" data-toast="warning">Warning</button>
+        <button type="button" data-toast="danger" data-variant="danger">Danger</button>
+      </p>
+
+      <h3>Banners</h3>
+      <div class="stack">
+        <div class="banner" data-variant="info" role="region" aria-label="Announcement">
+          <span aria-hidden="true">📣</span>
+          <div class="banner-body"><strong>New:</strong> the component gallery is live.</div>
+          <div class="banner-actions"><button type="button" data-variant="ghost" data-size="sm">Learn more</button></div>
+          <button type="button" aria-label="Dismiss" data-dismiss>×</button>
+        </div>
+        <div class="banner" data-variant="warning" role="region" aria-label="Maintenance notice">
+          <span aria-hidden="true">⚠️</span>
+          <div class="banner-body">Scheduled maintenance this Sunday 02:00–04:00 UTC.</div>
+          <button type="button" aria-label="Dismiss" data-dismiss>×</button>
+        </div>
+      </div>
+
+      <h3>Empty state</h3>
+      <div class="card">
+        <div class="empty">
+          <span aria-hidden="true">📭</span>
+          <h3>No messages yet</h3>
+          <p>When you receive messages they'll show up here. Start a conversation to get going.</p>
+          <button type="button">Compose message</button>
+        </div>
+      </div>
+
+      <h3>Progress bars</h3>
+      <div class="stack">
+        <div class="progress-bar">
+          <div class="progress-bar-label"><span>Uploading files</span><span>72%</span></div>
+          <div role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--value:72%"></div>
+        </div>
+        <div class="progress-bar" data-variant="success">
+          <div class="progress-bar-label"><span>Storage used</span><span>40%</span></div>
+          <div role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value:40%"></div>
+        </div>
+        <div class="progress-bar" data-variant="danger" data-size="lg">
+          <div class="progress-bar-label"><span>Quota</span><span>95%</span></div>
+          <div role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="--value:95%"></div>
+        </div>
+        <div class="progress-bar" data-indeterminate>
+          <div class="progress-bar-label"><span>Syncing…</span></div>
+          <div role="progressbar" aria-label="Syncing"></div>
+        </div>
+      </div>
+
+      <h3>Page loading bar</h3>
+      <p class="cluster">
+        <button type="button" data-variant="secondary" data-loading>Simulate page load</button>
+      </p>
+    </section>
+
+    <!-- ============================ DATA DISPLAY ============================ -->
+    <section id="data">
+      <h2>Data display</h2>
+
+      <h3>Stats</h3>
+      <div class="grid" data-min="sm">
+        <article class="card">
+          <div class="stat">
+            <span class="stat-label">Revenue</span>
+            <span class="stat-value">$48.2k</span>
+            <span class="stat-delta" data-trend="up">12.5% vs last month</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="stat">
+            <span class="stat-label">Active users</span>
+            <span class="stat-value">3,914</span>
+            <span class="stat-delta" data-trend="down">3.1% vs last week</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="stat">
+            <span class="stat-label">Churn</span>
+            <span class="stat-value">1.2%</span>
+            <span class="stat-delta">no change</span>
+          </div>
+        </article>
+      </div>
+
+      <h3>Table modifiers</h3>
+      <table data-striped data-bordered>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">Layer</th><th scope="col">JS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Menu</td><td>components</td><td>None</td></tr>
+          <tr><td>Drawer</td><td>components</td><td>showModal()</td></tr>
+          <tr><td>Toast</td><td>components</td><td>spawn</td></tr>
+          <tr><td>Stat</td><td>components</td><td>None</td></tr>
+        </tbody>
+      </table>
+
+      <h4 class="text-muted">Compact + sticky-header scroll</h4>
+      <div class="table-wrap" data-sticky>
+        <table data-compact data-striped>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Token</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>--sui-accent</td><td>#2563eb</td></tr>
+            <tr><td>2</td><td>--sui-radius</td><td>0.5rem</td></tr>
+            <tr><td>3</td><td>--sui-space-4</td><td>1rem</td></tr>
+            <tr><td>4</td><td>--sui-text-base</td><td>1rem</td></tr>
+            <tr><td>5</td><td>--sui-shadow-md</td><td>0 4px 6px…</td></tr>
+            <tr><td>6</td><td>--sui-leading-normal</td><td>1.65</td></tr>
+            <tr><td>7</td><td>--sui-container</td><td>72rem</td></tr>
+            <tr><td>8</td><td>--sui-z-modal</td><td>1050</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Timeline</h3>
+      <ol class="timeline">
+        <li data-state="success"><time>09:00</time> Deployed <strong>v1.2.0</strong> to production.</li>
+        <li data-state="success"><time>10:30</time> Database migration completed.</li>
+        <li data-state="accent"><time>11:15</time> Investigating elevated latency.</li>
+        <li data-state="muted"><time>—</time> Post-mortem scheduled.</li>
+      </ol>
+
+      <h3>Chips</h3>
+      <div class="chips">
+        <span class="chip" data-variant="accent">Design <button type="button" aria-label="Remove Design"></button></span>
+        <span class="chip" data-variant="success" data-dot>Active</span>
+        <span class="chip">Engineering <button type="button" aria-label="Remove Engineering"></button></span>
+        <span class="chip" data-variant="warning">Needs review</span>
+        <a class="chip" href="#data">+ Add filter</a>
+      </div>
+    </section>
+
+    <!-- ============================ FORM COMPONENTS ============================ -->
+    <section id="forms">
+      <h2>Form components</h2>
+
+      <h3>Fields (label + help + error)</h3>
+      <div class="grid" data-min="sm">
+        <div class="field" data-required>
+          <label for="ff-email">Email</label>
+          <input id="ff-email" type="email" placeholder="you@example.com" />
+          <small data-help>We'll only use this to send receipts.</small>
+        </div>
+        <div class="field" data-invalid>
+          <label for="ff-user">Username</label>
+          <input id="ff-user" type="text" value="ab" />
+          <small data-error>Must be at least 3 characters.</small>
+        </div>
+      </div>
+
+      <h3>Input group</h3>
+      <div class="stack">
+        <div class="input-group">
+          <span class="addon">https://</span>
+          <input type="text" value="my-site" aria-label="Subdomain" />
+          <span class="addon">.example.com</span>
+        </div>
+        <div class="input-group">
+          <input type="email" placeholder="Email address" aria-label="Email address" />
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+
+      <h3>Search</h3>
+      <form role="search" onsubmit="event.preventDefault()">
+        <input type="search" class="search" placeholder="Search components…" aria-label="Search components" />
+      </form>
+
+      <h3>Segmented control</h3>
+      <div class="stack">
+        <div class="segmented" role="radiogroup" aria-label="View mode">
+          <label><input type="radio" name="view" checked /> List</label>
+          <label><input type="radio" name="view" /> Grid</label>
+          <label><input type="radio" name="view" /> Board</label>
+        </div>
+        <div class="segmented" data-variant="accent" data-size="sm" role="radiogroup" aria-label="Range">
+          <label><input type="radio" name="range" /> Day</label>
+          <label><input type="radio" name="range" checked /> Week</label>
+          <label><input type="radio" name="range" /> Month</label>
+        </div>
+      </div>
+
+      <h3>Rating</h3>
+      <div class="cluster">
+        <fieldset class="rating">
+          <legend>Rate your experience</legend>
+          <input type="radio" id="rate-5" name="rate" value="5" /><label for="rate-5"><span class="sr-only">5 stars</span></label>
+          <input type="radio" id="rate-4" name="rate" value="4" /><label for="rate-4"><span class="sr-only">4 stars</span></label>
+          <input type="radio" id="rate-3" name="rate" value="3" checked /><label for="rate-3"><span class="sr-only">3 stars</span></label>
+          <input type="radio" id="rate-2" name="rate" value="2" /><label for="rate-2"><span class="sr-only">2 stars</span></label>
+          <input type="radio" id="rate-1" name="rate" value="1" /><label for="rate-1"><span class="sr-only">1 star</span></label>
+        </fieldset>
+
+        <fieldset class="rating" data-readonly aria-label="Average rating: 4 of 5">
+          <legend class="sr-only">Average rating</legend>
+          <input type="radio" id="ro-5" name="ro" value="5" disabled /><label for="ro-5"><span class="sr-only">5</span></label>
+          <input type="radio" id="ro-4" name="ro" value="4" checked disabled /><label for="ro-4"><span class="sr-only">4</span></label>
+          <input type="radio" id="ro-3" name="ro" value="3" disabled /><label for="ro-3"><span class="sr-only">3</span></label>
+          <input type="radio" id="ro-2" name="ro" value="2" disabled /><label for="ro-2"><span class="sr-only">2</span></label>
+          <input type="radio" id="ro-1" name="ro" value="1" disabled /><label for="ro-1"><span class="sr-only">1</span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- ============================ MEDIA & CONTENT ============================ -->
+    <section id="media">
+      <h2>Media &amp; content</h2>
+
+      <h3>Avatar group</h3>
+      <div class="avatar-group">
+        <img class="avatar" alt="Ada" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%233b82f6'/%3E%3Ctext x='50%25' y='55%25' font-size='15' fill='white' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'%3EAL%3C/text%3E%3C/svg%3E" />
+        <img class="avatar" alt="Bob" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2322c55e'/%3E%3Ctext x='50%25' y='55%25' font-size='15' fill='white' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'%3EBM%3C/text%3E%3C/svg%3E" />
+        <img class="avatar" alt="Cleo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='55%25' font-size='15' fill='white' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'%3ECN%3C/text%3E%3C/svg%3E" />
+        <img class="avatar" alt="Dee" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ef4444'/%3E%3Ctext x='50%25' y='55%25' font-size='15' fill='white' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'%3EDR%3C/text%3E%3C/svg%3E" />
+        <span class="avatar" data-count>+3</span>
+      </div>
+
+      <h3>Accordion</h3>
+      <div class="accordion">
+        <details open>
+          <summary>What is a classless library?</summary>
+          <p>It styles native HTML element selectors directly, so well-structured markup looks good with no class attributes.</p>
+        </details>
+        <details>
+          <summary>How do I theme it?</summary>
+          <p>Override any <code>--sui-*</code> custom property on <code>:root</code> or a scoped element.</p>
+        </details>
+        <details>
+          <summary>Does it support dark mode?</summary>
+          <p>Yes — automatically via <code>prefers-color-scheme</code>, or force it with <code>data-theme</code>.</p>
+        </details>
+      </div>
+
+      <h4 class="text-muted">Flush variant</h4>
+      <div class="accordion" data-flush>
+        <details><summary>First section</summary><p>No outer border — just dividers between items.</p></details>
+        <details><summary>Second section</summary><p>Useful inside cards or sidebars.</p></details>
+      </div>
+
+      <h3>Dividers</h3>
+      <div class="divider"><span>or continue with</span></div>
+      <div class="divider"></div>
+      <div class="cluster">
+        <span>Drafts</span>
+        <span class="divider" data-orient="vertical"></span>
+        <span>Published</span>
+        <span class="divider" data-orient="vertical"></span>
+        <span>Archived</span>
+      </div>
+
+      <h3>Aspect ratio</h3>
+      <div class="grid">
+        <figure>
+          <div class="ratio">
+            <img alt="16:9 gradient" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='320' height='180' fill='url(%23a)'/%3E%3C/svg%3E" />
+          </div>
+          <figcaption>Default 16 / 9</figcaption>
+        </figure>
+        <figure>
+          <div class="ratio" data-ratio="1/1">
+            <img alt="1:1 gradient" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322c55e'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23b)'/%3E%3C/svg%3E" />
+          </div>
+          <figcaption>data-ratio="1/1"</figcaption>
+        </figure>
+      </div>
+
+      <h3>Code block</h3>
+      <div class="codeblock">
+        <header>
+          <span>button.html</span>
+          <button type="button" data-variant="ghost" data-copy>Copy</button>
+        </header>
+        <pre><code>&lt;button data-variant="outline"&gt;Click me&lt;/button&gt;
+&lt;a class="button" href="/go"&gt;Link button&lt;/a&gt;</code></pre>
+      </div>
+
+      <h3>Hero</h3>
+      <section class="hero" data-align="center">
+        <h2>Build with semantic HTML</h2>
+        <p>Write the markup you already know. Semantica makes it look polished, accessible, and responsive — light and dark.</p>
+        <div class="hero-actions">
+          <a class="button" href="index.html">Get started</a>
+          <a class="button" data-variant="outline" href="#navigation">Browse components</a>
+        </div>
+      </section>
+
+      <h3>Prose</h3>
+      <article class="prose">
+        <h2>Reading measure, handled</h2>
+        <p>This opening paragraph is automatically treated as a lead — larger and muted — to draw the reader in.</p>
+        <p>Body copy is capped to a comfortable line length. Headings, lists, and quotes inherit the base typography while <code>.prose</code> tunes the vertical rhythm for long-form reading.</p>
+        <blockquote>Good typography is invisible; bad typography is everywhere.</blockquote>
+        <p>Everything here is plain HTML inside a single <code>.prose</code> wrapper.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Semantica — MIT licensed. <a href="index.html">Back to overview</a>.</p>
+  </footer>
+
+  <!-- Toast stack -->
+  <div class="toast-region" data-position="bottom-end" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- Drawers -->
+  <dialog class="drawer" data-side="end" id="drawer-end">
+    <header>
+      <h3>Filters</h3>
+      <button type="button" data-variant="ghost" data-size="sm" aria-label="Close" data-close-drawer>✕</button>
+    </header>
+    <div class="field">
+      <label for="d-status">Status</label>
+      <select id="d-status"><option>Any</option><option>Open</option><option>Closed</option></select>
+    </div>
+    <div class="field">
+      <label for="d-q">Keyword</label>
+      <input id="d-q" type="search" class="search" placeholder="Filter…" />
+    </div>
+    <div class="cluster" data-justify="end" style="margin-block-start:var(--sui-space-5)">
+      <button type="button" data-variant="ghost" data-close-drawer>Cancel</button>
+      <button type="button" data-close-drawer>Apply</button>
+    </div>
+  </dialog>
+
+  <dialog class="drawer" data-side="start" id="drawer-start">
+    <header>
+      <h3>Navigation</h3>
+      <button type="button" data-variant="ghost" data-size="sm" aria-label="Close" data-close-drawer>✕</button>
+    </header>
+    <nav aria-label="Drawer">
+      <ul>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#data">Data</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <dialog class="drawer" data-side="bottom" id="drawer-bottom">
+    <header>
+      <h3>Quick actions</h3>
+      <button type="button" data-variant="ghost" data-size="sm" aria-label="Close" data-close-drawer>✕</button>
+    </header>
+    <p class="cluster">
+      <button type="button" data-variant="secondary" data-close-drawer>New file</button>
+      <button type="button" data-variant="secondary" data-close-drawer>Upload</button>
+      <button type="button" data-variant="secondary" data-close-drawer>Share</button>
+    </p>
+  </dialog>
+
+  <script>
+    // ---- Theme toggle (persisted) ----
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      const saved = localStorage.getItem("sui-theme");
+      if (saved) root.setAttribute("data-theme", saved);
+      const sync = () => { icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; };
+      sync();
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("sui-theme", next);
+        sync();
+      });
+    })();
+
+    // ---- Drawers ----
+    document.addEventListener("click", (e) => {
+      const opener = e.target.closest("[data-open-drawer]");
+      if (opener) { document.getElementById(opener.dataset.openDrawer)?.showModal(); return; }
+      const closer = e.target.closest("[data-close-drawer]");
+      if (closer) { closer.closest("dialog")?.close(); }
+    });
+
+    // ---- Toasts ----
+    (function () {
+      const region = document.querySelector(".toast-region");
+      const meta = {
+        info:    { icon: "ℹ️", title: "Heads up" },
+        success: { icon: "✅", title: "Saved" },
+        warning: { icon: "⚠️", title: "Careful" },
+        danger:  { icon: "⛔", title: "Error" },
+      };
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-toast]");
+        if (!btn) return;
+        const v = btn.dataset.toast;
+        const m = meta[v] || { icon: "🔔", title: "Notification" };
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        if (v && v !== "default") toast.dataset.variant = v;
+        toast.innerHTML =
+          '<span aria-hidden="true">' + m.icon + "</span>" +
+          '<div class="toast-body"><strong>' + m.title + "</strong>Your action was processed successfully.</div>" +
+          '<button type="button" aria-label="Dismiss">×</button>';
+        region.append(toast);
+        setTimeout(() => toast.remove(), 5000);
+      });
+    })();
+
+    // ---- Dismiss (chips, toasts, banners) ----
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-dismiss], .chip > button[aria-label^="Remove"], .toast > button[aria-label]');
+      if (!btn) return;
+      const target = btn.closest(".toast, .banner, .chip");
+      if (target) target.remove();
+    });
+
+    // ---- Page loading bar (simulated) ----
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-loading]")) return;
+      if (document.querySelector(".loading-bar")) return;
+      const bar = document.createElement("div");
+      bar.className = "loading-bar";
+      document.body.append(bar);
+      setTimeout(() => bar.remove(), 2600);
+    });
+
+    // ---- Copy code ----
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      const code = btn.closest(".codeblock")?.querySelector("pre")?.innerText ?? "";
+      try {
+        await navigator.clipboard.writeText(code);
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      } catch { /* clipboard blocked — no-op */ }
+    });
+  </script>
+</body>
+</html>

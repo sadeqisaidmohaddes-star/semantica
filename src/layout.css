@@ -1,0 +1,153 @@
+/* =========================================================================
+   LAYOUT — semantic landmarks (classless) + a handful of opt-in layout
+   primitives that HTML alone can't express.
+   ========================================================================= */
+@layer layout {
+  /* ---- Landmarks (classless) ----------------------------------------- */
+  main {
+    display: block;
+    margin-inline: auto;
+    max-inline-size: var(--sui-container);
+    padding-block: var(--sui-space-6);
+  }
+
+  /* A top-of-page <header> with a nav reads as a site bar */
+  body > header {
+    border-block-end: 1px solid var(--sui-border);
+    background-color: color-mix(in srgb, var(--sui-surface) 80%, transparent);
+  }
+
+  /* Primary navigation: lay items out in a row, strip list chrome */
+  nav ul,
+  nav ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-1) var(--sui-space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav li { margin: 0; }
+
+  nav a {
+    display: inline-block;
+    padding: var(--sui-space-2) 0;
+    color: var(--sui-text-muted);
+    text-decoration: none;
+    font-weight: var(--sui-weight-medium);
+    border-block-end: 2px solid transparent;
+    transition: color var(--sui-transition), border-color var(--sui-transition);
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--sui-text);
+    border-block-end-color: var(--sui-accent);
+  }
+
+  /* A header that directly contains nav becomes a flex bar */
+  body > header > nav,
+  body > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sui-space-4);
+    padding-block: var(--sui-space-3);
+  }
+
+  /* Brand: first heading/anchor inside the header bar */
+  body > header > :is(a, h1, p):first-child {
+    font-size: var(--sui-text-lg);
+    font-weight: var(--sui-weight-bold);
+    margin: 0;
+    color: var(--sui-text);
+    text-decoration: none;
+  }
+
+  /* Breadcrumb trail */
+  nav[aria-label*="readcrumb" i] ol {
+    gap: var(--sui-space-2);
+    font-size: var(--sui-text-sm);
+  }
+  nav[aria-label*="readcrumb" i] li:not(:last-child)::after {
+    content: "/";
+    margin-inline-start: var(--sui-space-2);
+    color: var(--sui-text-subtle);
+  }
+
+  /* Article + aside grouped in <main> read as content + sidebar on wide screens */
+  main > article + aside,
+  main > aside + article { margin-block-start: var(--sui-space-6); }
+
+  aside {
+    color: var(--sui-text-muted);
+  }
+
+  /* Footer at page bottom */
+  body > footer {
+    border-block-start: 1px solid var(--sui-border);
+    margin-block-start: var(--sui-space-8);
+    padding-block: var(--sui-space-6);
+    color: var(--sui-text-muted);
+    font-size: var(--sui-text-sm);
+  }
+
+  /* Sections inside main get breathing room */
+  main > section + section { margin-block-start: var(--sui-space-7); }
+
+  /* ---- Opt-in layout primitives -------------------------------------- */
+
+  /* Centered, width-capped container */
+  .container {
+    inline-size: 100%;
+    max-inline-size: var(--sui-container);
+    margin-inline: auto;
+    padding-inline: var(--sui-space-5);
+  }
+  .container[data-width="prose"] { max-inline-size: var(--sui-container-sm); }
+  .container[data-width="full"]  { max-inline-size: none; }
+
+  /* Vertical stack with consistent gap (the "owl" pattern, modernized) */
+  .stack { display: flex; flex-direction: column; gap: var(--sui-space-4); }
+  .stack[data-gap="sm"] { gap: var(--sui-space-2); }
+  .stack[data-gap="lg"] { gap: var(--sui-space-6); }
+
+  /* Horizontal cluster that wraps */
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-3);
+  }
+  .cluster[data-justify="between"] { justify-content: space-between; }
+  .cluster[data-justify="center"]  { justify-content: center; }
+  .cluster[data-justify="end"]     { justify-content: flex-end; }
+
+  /* Auto-fit responsive grid — no media queries needed */
+  .grid {
+    display: grid;
+    gap: var(--sui-space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .grid[data-min="sm"] { grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+  .grid[data-min="lg"] { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+
+  /* Sidebar layout: sidebar + flexible main, collapses when cramped */
+  .with-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sui-space-6);
+  }
+  .with-sidebar > :first-child { flex: 1 1 16rem; }
+  .with-sidebar > :last-child  { flex: 999 1 var(--sui-container-sm); }
+
+  /* Center a single thing in a region */
+  .center {
+    display: grid;
+    place-items: center;
+    min-block-size: 50svh;
+    text-align: center;
+  }
+}

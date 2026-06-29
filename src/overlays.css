@@ -1,0 +1,312 @@
+/* =========================================================================
+   OVERLAYS — floating surfaces built on native platform features.
+   Prefer the browser: the Popover API (popover + popovertarget) powers the
+   dropdown .menu and the generic .popover-card; <dialog> powers the .drawer.
+   Each surface is anchor-positioned to its trigger with a graceful fixed-
+   position fallback, and animates in via @starting-style (progressive
+   enhancement — it looks correct with or without the transition).
+   ========================================================================= */
+@layer components {
+  /* ---- Menu: dropdown on the Popover API ------------------------------ */
+  /* Trigger: <button popovertarget="menu-id" aria-haspopup="menu"> */
+  /* Surface: <div class="menu" popover id="menu-id" role="menu">     */
+  .menu {
+    /* reset UA popover chrome so the card styling fully controls the box */
+    margin: 0;
+    border: 1px solid var(--sui-border);
+    inline-size: max-content;
+    min-inline-size: 12rem;
+    max-inline-size: min(20rem, 92vw);
+    padding: var(--sui-space-1);
+    background-color: var(--sui-surface);
+    color: var(--sui-text);
+    border-radius: var(--sui-radius-lg);
+    box-shadow: var(--sui-shadow-lg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* fixed-position fallback for browsers without CSS anchor positioning */
+    position: fixed;
+    inset-block-start: auto;
+    inset-inline: auto;
+    z-index: var(--sui-z-dropdown);
+
+    /* entrance start values (also the exit values) */
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity var(--sui-transition),
+      translate var(--sui-transition),
+      overlay var(--sui-transition) allow-discrete,
+      display var(--sui-transition) allow-discrete;
+  }
+
+  .menu:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Subtle entrance: animate from the closed state when first shown. */
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  .menu::backdrop {
+    background-color: color-mix(in srgb, var(--sui-text) 8%, transparent);
+  }
+
+  /* Menu items: full-width, real <button>/<a role="menuitem"> elements. */
+  .menu [role="menuitem"] {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: var(--sui-space-2);
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--sui-space-2) var(--sui-space-3);
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+    line-height: var(--sui-leading-snug);
+    text-align: start;
+    text-decoration: none;
+    color: var(--sui-text);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--sui-radius);
+    cursor: pointer;
+    transition: background-color var(--sui-transition), color var(--sui-transition);
+  }
+  .menu [role="menuitem"]:hover,
+  .menu [role="menuitem"]:focus-visible {
+    background-color: var(--sui-surface-alt);
+    color: var(--sui-text);
+  }
+  .menu [role="menuitem"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--sui-focus-ring);
+  }
+
+  /* Leading icon / glyph keeps a consistent gutter. */
+  .menu [role="menuitem"] > :first-child:is(svg, img, [aria-hidden]) {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    flex: none;
+  }
+  /* A trailing hint (shortcut, chevron) pushes to the inline-end edge. */
+  .menu [role="menuitem"] > [data-hint] {
+    margin-inline-start: auto;
+    color: var(--sui-text-subtle);
+    font-size: var(--sui-text-xs);
+  }
+
+  /* Danger item variant. */
+  .menu [role="menuitem"][data-variant="danger"] { color: var(--sui-danger); }
+  .menu [role="menuitem"][data-variant="danger"]:hover,
+  .menu [role="menuitem"][data-variant="danger"]:focus-visible {
+    background-color: color-mix(in srgb, var(--sui-danger) 12%, transparent);
+    color: var(--sui-danger);
+  }
+
+  /* Separators: native <hr> or [role="separator"]. */
+  .menu :is(hr, [role="separator"]) {
+    margin-block: var(--sui-space-1);
+    margin-inline: 0;
+    border: none;
+    block-size: 1px;
+    background-color: var(--sui-border);
+  }
+
+  /* Small section labels. */
+  .menu [data-label] {
+    padding: var(--sui-space-2) var(--sui-space-3) var(--sui-space-1);
+    font-size: var(--sui-text-xs);
+    font-weight: var(--sui-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--sui-tracking-wide);
+    color: var(--sui-text-muted);
+  }
+
+  /* ---- Popover card: generic floating surface (info, rich tooltip) ---- */
+  /* Surface: <div class="popover-card" popover id="x"> ; trigger uses
+     popovertarget="x". Use for anything that is NOT a menu. */
+  .popover-card {
+    margin: 0;
+    inline-size: max-content;
+    max-inline-size: min(22rem, 92vw);
+    padding: var(--sui-space-4);
+    background-color: var(--sui-surface);
+    color: var(--sui-text);
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius-lg);
+    box-shadow: var(--sui-shadow-lg);
+    font-size: var(--sui-text-sm);
+    line-height: var(--sui-leading-normal);
+
+    position: fixed;
+    inset-block-start: auto;
+    inset-inline: auto;
+    z-index: var(--sui-z-dropdown);
+
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity var(--sui-transition),
+      translate var(--sui-transition),
+      overlay var(--sui-transition) allow-discrete,
+      display var(--sui-transition) allow-discrete;
+  }
+  .popover-card:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .popover-card:popover-open {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+  .popover-card::backdrop {
+    background-color: color-mix(in srgb, var(--sui-text) 8%, transparent);
+  }
+
+  /* Headings & copy inside a popover card sit flush. */
+  .popover-card > :is(h1, h2, h3, h4, h5, h6) { margin: 0; }
+  .popover-card > p { margin-block: var(--sui-space-2) 0; max-inline-size: none; }
+  .popover-card > :first-child { margin-block-start: 0; }
+
+  /* ---- Anchor positioning (progressive enhancement) ------------------- */
+  /* Browsers WITH CSS anchor positioning get the surface tethered under its
+     trigger; the rules above already provide a usable fixed-position default
+     for everyone else, so this block only refines — never breaks. */
+  @supports (anchor-name: --sui-a) and (position-area: bottom) {
+    /* A popover invoked via `popovertarget` is IMPLICITLY anchored to its
+       invoker, so each surface tethers to its own trigger automatically.
+       Relying on the implicit anchor (rather than a shared anchor-name)
+       keeps positioning correct when several menus exist on one page. */
+    .menu,
+    .popover-card {
+      position: fixed; /* anchored elements remain fixed-positioned */
+      position-area: block-end span-inline-end;
+      margin-block-start: var(--sui-space-2);
+      /* flip to the opposite side if there isn't room. */
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
+
+  /* ---- Drawer: off-canvas panel on <dialog> --------------------------- */
+  /* <dialog class="drawer" data-side="end"> opened with .showModal().      */
+  .drawer {
+    /* override the base <dialog> centering: pin to an edge, full extent */
+    position: fixed;
+    margin: 0;
+    max-inline-size: none;
+    max-block-size: none;
+    inline-size: min(20rem, 90vw);
+    block-size: 100dvb;
+    padding: var(--sui-space-6);
+    background-color: var(--sui-surface);
+    color: var(--sui-text);
+    border: none;
+    border-radius: 0;
+    box-shadow: var(--sui-shadow-lg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    transition:
+      translate var(--sui-transition-slow),
+      overlay var(--sui-transition-slow) allow-discrete,
+      display var(--sui-transition-slow) allow-discrete;
+  }
+
+  .drawer::backdrop {
+    background-color: rgb(15 23 42 / 0.45);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition:
+      opacity var(--sui-transition-slow),
+      overlay var(--sui-transition-slow) allow-discrete,
+      display var(--sui-transition-slow) allow-discrete;
+  }
+  .drawer[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .drawer[open]::backdrop { opacity: 0; }
+  }
+
+  /* Default side = inline-end (data-side="end" or omitted). */
+  .drawer,
+  .drawer[data-side="end"] {
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    inset-block: 0;
+    border-inline-start: 1px solid var(--sui-border);
+    translate: 100% 0;
+  }
+  .drawer[data-side="start"] {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    inset-block: 0;
+    border-inline-end: 1px solid var(--sui-border);
+    border-inline-start: none;
+    translate: -100% 0;
+  }
+  .drawer[data-side="top"] {
+    inset-block-start: 0;
+    inset-block-end: auto;
+    inset-inline: 0;
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: min(24rem, 90dvb);
+    border-block-end: 1px solid var(--sui-border);
+    border-inline-start: none;
+    translate: 0 -100%;
+  }
+  .drawer[data-side="bottom"] {
+    inset-block-end: 0;
+    inset-block-start: auto;
+    inset-inline: 0;
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: min(24rem, 90dvb);
+    border-block-start: 1px solid var(--sui-border);
+    border-inline-start: none;
+    translate: 0 100%;
+  }
+
+  /* Open state slides the panel to rest. @starting-style replays the
+     off-screen translate for the entrance (and it reverses on close). */
+  .drawer[open] { translate: 0 0; }
+  @starting-style {
+    .drawer[data-side="end"][open],
+    .drawer[open]:not([data-side]) { translate: 100% 0; }
+    .drawer[data-side="start"][open] { translate: -100% 0; }
+    .drawer[data-side="top"][open] { translate: 0 -100%; }
+    .drawer[data-side="bottom"][open] { translate: 0 100%; }
+  }
+
+  /* A header row inside the drawer: title + close button. */
+  .drawer > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sui-space-3);
+    margin-block-end: var(--sui-space-4);
+  }
+  .drawer > header > :is(h1, h2, h3, h4, h5, h6) { margin: 0; }
+
+  /* Respect reduced-motion: keep the surfaces, drop the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .popover-card,
+    .drawer,
+    .drawer::backdrop {
+      transition: none;
+      translate: none;
+    }
+  }
+}

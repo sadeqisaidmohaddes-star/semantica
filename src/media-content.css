@@ -1,0 +1,298 @@
+/* =========================================================================
+   MEDIA & CONTENT — opt-in classes for media boxes and long-form content.
+   Patterns that native HTML can't express alone: stacked avatars, grouped
+   disclosures, labelled dividers, aspect-ratio frames, code blocks, prose
+   measure, and hero sections. Built on the classless base wherever possible.
+   ========================================================================= */
+@layer components {
+  /* ---- Avatar group: overlapping stacked avatars --------------------- */
+  /* Children are the existing `.avatar`; a trailing "+N" counter is just a
+     `.avatar` rendered as a <span>. Hover raises an avatar above its peers. */
+  .avatar-group {
+    display: inline-flex;
+    align-items: center;
+    /* isolate so per-item z-index never escapes the group's stacking context */
+    isolation: isolate;
+  }
+  .avatar-group > .avatar {
+    /* a ring in the surface color makes the stack read as separated discs */
+    border: 2px solid var(--sui-surface);
+    box-shadow: 0 0 0 1px var(--sui-border);
+    transition: transform var(--sui-transition);
+  }
+  .avatar-group > .avatar:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--sui-space-3));
+  }
+  /* Stack order: earlier avatars sit on top of later ones */
+  .avatar-group > .avatar:nth-child(1) { z-index: 6; }
+  .avatar-group > .avatar:nth-child(2) { z-index: 5; }
+  .avatar-group > .avatar:nth-child(3) { z-index: 4; }
+  .avatar-group > .avatar:nth-child(4) { z-index: 3; }
+  .avatar-group > .avatar:nth-child(5) { z-index: 2; }
+  .avatar-group > .avatar:nth-child(n + 6) { z-index: 1; }
+  /* Raise on hover/focus so the hovered disc reads clearly */
+  .avatar-group > .avatar:hover,
+  .avatar-group > .avatar:focus-visible {
+    z-index: 7;
+    transform: translateY(-2px);
+  }
+
+  /* "+N" overflow counter styled like an avatar */
+  .avatar-group > .avatar[data-count] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--sui-text-xs);
+    font-weight: var(--sui-weight-semibold);
+    color: var(--sui-text-muted);
+    background-color: var(--sui-surface-alt);
+  }
+
+  /* Tighter / looser overlap variants */
+  .avatar-group[data-spacing="tight"] > .avatar:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--sui-space-4));
+  }
+  .avatar-group[data-spacing="loose"] > .avatar:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--sui-space-1));
+  }
+
+  /* ---- Accordion: a group of native <details> ----------------------- */
+  /* Wraps several <details>; strips their individual chrome and gives the
+     group one outer border with rounded outer corners and inner dividers. */
+  .accordion {
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius-lg);
+    background-color: var(--sui-surface);
+    overflow: hidden;
+  }
+  .accordion > details {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    /* keep the comfortable padding from the base disclosure styling */
+    padding: var(--sui-space-3) var(--sui-space-4);
+  }
+  /* Dividers between items (override the base `details + details` margin) */
+  .accordion > details + details {
+    margin-block-start: 0;
+    border-block-start: 1px solid var(--sui-border);
+  }
+  /* Subtle highlight on the open panel for orientation */
+  .accordion > details[open] {
+    background-color: var(--sui-surface-alt);
+  }
+  .accordion > details > summary {
+    /* preserve the base marker rotation behavior; just balance the layout */
+    justify-content: space-between;
+  }
+  /* the base puts the marker first; with space-between we want it trailing */
+  .accordion > details > summary::before { order: 2; }
+
+  /* Flush variant: no outer border, dividers only */
+  .accordion[data-flush] {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    overflow: visible;
+  }
+  .accordion[data-flush] > details {
+    padding-inline: 0;
+  }
+  .accordion[data-flush] > details[open] {
+    background-color: transparent;
+  }
+
+  /* ---- Divider: separator with an optional centered label ------------ */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--sui-space-4);
+    color: var(--sui-text-muted);
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+    margin-block: var(--sui-space-5);
+  }
+  /* The line(s): a rule on each side of any child content */
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1 1 0;
+    block-size: 0;
+    border-block-start: 1px solid var(--sui-border);
+  }
+  /* No child → a single full-width rule (collapse one pseudo's gap) */
+  .divider:empty {
+    gap: 0;
+  }
+
+  /* Vertical divider for inline use (e.g. inside a .cluster / toolbar) */
+  .divider[data-orient="vertical"] {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin-block: 0;
+    margin-inline: var(--sui-space-2);
+    /* fall back to a sensible height if the parent isn't a stretch container */
+    min-block-size: 1.25em;
+  }
+  .divider[data-orient="vertical"]::before,
+  .divider[data-orient="vertical"]::after {
+    inline-size: 0;
+    border-block-start: none;
+    border-inline-start: 1px solid var(--sui-border);
+  }
+
+  /* ---- Ratio: aspect-ratio media box --------------------------------- */
+  /* Sets aspect-ratio (default 16/9), clips overflow, and makes the media
+     child fill it. Override with the --ratio property or data-ratio presets. */
+  .ratio {
+    display: block;
+    aspect-ratio: var(--ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--sui-radius);
+    background-color: var(--sui-surface-alt);
+  }
+  .ratio > :is(img, video, iframe, picture, svg) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    /* the base rounds media; the frame already clips, so square the child */
+    border-radius: 0;
+    border: none;
+    display: block;
+  }
+  .ratio[data-ratio="1/1"]  { aspect-ratio: 1 / 1; }
+  .ratio[data-ratio="4/3"]  { aspect-ratio: 4 / 3; }
+  .ratio[data-ratio="21/9"] { aspect-ratio: 21 / 9; }
+
+  /* ---- Codeblock: a code block with a header bar --------------------- */
+  /* Contains a <header> (mono filename + "Copy" ghost button) above a
+     <pre><code>. The header sits on surface-alt; the <pre> is flush below. */
+  .codeblock {
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius-lg);
+    background-color: var(--sui-code-bg);
+    overflow: hidden;
+  }
+  .codeblock > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sui-space-3);
+    padding-block: var(--sui-space-2);
+    padding-inline: var(--sui-space-4);
+    background-color: var(--sui-surface-alt);
+    border-block-end: 1px solid var(--sui-border);
+    font-family: var(--sui-font-mono);
+    font-size: var(--sui-text-sm);
+    color: var(--sui-text-muted);
+  }
+  /* The "Copy" button keeps the ghost-button look but sits compact */
+  .codeblock > header :is(button, .button) {
+    padding-block: var(--sui-space-1);
+    padding-inline: var(--sui-space-2);
+    font-size: var(--sui-text-xs);
+    font-family: var(--sui-font-sans);
+  }
+  /* The <pre> sits flush below the header: kill the base chrome */
+  .codeblock > pre {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  /* ---- Prose: long-form article body container ----------------------- */
+  /* The base layer already styles headings/paragraphs/lists/quotes/figures.
+     `.prose` mainly constrains the measure and tunes article-flow rhythm. */
+  .prose {
+    inline-size: 100%;
+    max-inline-size: var(--sui-container-sm);
+    margin-inline: auto;
+    line-height: var(--sui-leading-normal);
+    color: var(--sui-text);
+  }
+  /* Body copy should fill the prose measure, not the narrower default. */
+  .prose :is(p, ul, ol, blockquote, figure) {
+    max-inline-size: none;
+  }
+  /* Generous, asymmetric vertical rhythm tuned for reading flow */
+  .prose > * + * {
+    margin-block-start: var(--sui-space-4);
+  }
+  .prose > * + :is(h2, h3, h4) {
+    margin-block-start: var(--sui-space-7);
+  }
+  .prose :is(h2, h3, h4) + * {
+    margin-block-start: var(--sui-space-3);
+  }
+  /* Figures and block quotes get a touch more air */
+  .prose > :is(figure, blockquote, pre, .codeblock, .ratio) {
+    margin-block: var(--sui-space-6);
+  }
+  .prose > :first-child { margin-block-start: 0; }
+  .prose > :last-child  { margin-block-end: 0; }
+  /* Lead paragraph: the opening line of an article */
+  .prose > p[data-lead],
+  .prose > :first-child:is(p) {
+    font-size: var(--sui-text-lg);
+    color: var(--sui-text-muted);
+    line-height: var(--sui-leading-relaxed);
+  }
+
+  /* ---- Hero: a prominent intro section ------------------------------- */
+  /* Generous block padding, a display heading, a muted lead paragraph, and
+     an actions cluster. Start-aligned by default; data-align="center" centers. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-5);
+    padding-block: var(--sui-space-9);
+    padding-inline: var(--sui-space-5);
+    text-align: start;
+    /* a soft tinted gradient drawn entirely from tokens */
+    background-image: linear-gradient(
+      160deg,
+      var(--sui-accent-soft),
+      color-mix(in srgb, var(--sui-surface) 60%, transparent)
+    );
+    border-radius: var(--sui-radius-xl);
+  }
+  .hero > :is(h1, h2) {
+    font-size: var(--sui-text-3xl);
+    max-inline-size: 18ch;
+    margin: 0;
+  }
+  /* Lead paragraph: larger and muted, capped to a readable measure */
+  .hero > p {
+    font-size: var(--sui-text-lg);
+    color: var(--sui-text-muted);
+    line-height: var(--sui-leading-relaxed);
+    max-inline-size: var(--sui-measure);
+    margin: 0;
+  }
+  /* Actions cluster: a row of buttons that wraps */
+  .hero > .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sui-space-3);
+    margin-block-start: var(--sui-space-2);
+  }
+
+  /* Centered, balanced variant */
+  .hero[data-align="center"] {
+    align-items: center;
+    text-align: center;
+  }
+  .hero[data-align="center"] > :is(h1, h2) {
+    text-wrap: balance;
+    max-inline-size: 22ch;
+  }
+  .hero[data-align="center"] > p {
+    text-wrap: pretty;
+    margin-inline: auto;
+  }
+  .hero[data-align="center"] > .hero-actions {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,332 @@
+/* =========================================================================
+   NAVIGATION & WAYFINDING — opt-in classes for patterns that native HTML
+   has no single element for: paginated controls, breadcrumb trails,
+   step indicators (stepper), and grouped toolbars.
+
+   All parts are real <nav>/<ol>/<a>/<button> with correct ARIA so the
+   markup stays accessible and the styling is additive only.
+   ========================================================================= */
+@layer components {
+  /* ---- Pagination ----------------------------------------------------- */
+  /* On <nav aria-label="Pagination"> wrapping a <ul>; items are <a>/<button>
+     in <li>. Current page carries aria-current="page". */
+  .pagination {
+    --sui-pagination-size: 2.5rem;
+  }
+  .pagination ol,
+  .pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pagination li { margin: 0; }
+
+  .pagination :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sui-space-1);
+    min-inline-size: var(--sui-pagination-size);
+    block-size: var(--sui-pagination-size);
+    padding-inline: var(--sui-space-2);
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+    line-height: 1;
+    color: var(--sui-text);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--sui-radius);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sui-transition), color var(--sui-transition),
+                border-color var(--sui-transition);
+  }
+  .pagination :is(a, button):hover {
+    background-color: var(--sui-surface-alt);
+    color: var(--sui-text);
+  }
+
+  /* Current page: accent fill */
+  .pagination [aria-current="page"] {
+    color: var(--sui-text-on-accent);
+    background-color: var(--sui-accent);
+    border-color: var(--sui-accent);
+    font-weight: var(--sui-weight-semibold);
+  }
+  .pagination [aria-current="page"]:hover {
+    background-color: var(--sui-accent-hover);
+    color: var(--sui-text-on-accent);
+  }
+
+  /* Prev / next controls read as quieter, bordered affordances */
+  .pagination [data-nav] {
+    color: var(--sui-text-muted);
+    border-color: var(--sui-border);
+    padding-inline: var(--sui-space-3);
+  }
+  .pagination [data-nav]:hover {
+    color: var(--sui-text);
+    border-color: var(--sui-border-strong);
+    background-color: var(--sui-surface-alt);
+  }
+
+  /* Disabled prev/next (e.g. on first/last page) */
+  .pagination [aria-disabled="true"] {
+    color: var(--sui-text-subtle);
+    background-color: transparent;
+    border-color: var(--sui-border);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Ellipsis gap marker — not interactive */
+  .pagination [data-ellipsis] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--sui-pagination-size);
+    block-size: var(--sui-pagination-size);
+    color: var(--sui-text-subtle);
+    user-select: none;
+  }
+
+  /* Compact size */
+  .pagination[data-size="sm"] {
+    --sui-pagination-size: 2rem;
+  }
+  .pagination[data-size="sm"] :is(a, button) {
+    font-size: var(--sui-text-xs);
+    padding-inline: var(--sui-space-1);
+  }
+  .pagination[data-size="sm"] [data-nav] {
+    padding-inline: var(--sui-space-2);
+  }
+
+  /* ---- Breadcrumb ----------------------------------------------------- */
+  /* On <nav aria-label="Breadcrumb"> wrapping an <ol>. Component-class
+     version — independent of the layout.css attribute selector, which we
+     neutralize here so separators are not doubled. */
+  .breadcrumb ol,
+  .breadcrumb ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--sui-text-sm);
+  }
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sui-space-1);
+    margin: 0;
+  }
+
+  /* Cancel the layout-layer "/" separator so we control it from here */
+  .breadcrumb li::after { content: none; }
+
+  /* Chevron separator before every crumb except the first */
+  .breadcrumb li:not(:first-child)::before {
+    content: "";
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline-end: var(--sui-space-1);
+    border-block-start: 1.5px solid var(--sui-text-subtle);
+    border-inline-end: 1.5px solid var(--sui-text-subtle);
+    transform: rotate(45deg);
+    flex: none;
+  }
+
+  /* Slash variant for the whole trail */
+  .breadcrumb[data-separator="slash"] li:not(:first-child)::before {
+    content: "/";
+    inline-size: auto;
+    block-size: auto;
+    border: none;
+    transform: none;
+    color: var(--sui-text-subtle);
+  }
+
+  .breadcrumb :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sui-space-1);
+    padding: var(--sui-space-1) var(--sui-space-2);
+    color: var(--sui-text-muted);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--sui-radius-sm);
+    font-size: inherit;
+    font-weight: var(--sui-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--sui-transition), background-color var(--sui-transition);
+  }
+  .breadcrumb :is(a, button):hover {
+    color: var(--sui-accent);
+    background-color: var(--sui-surface-alt);
+  }
+
+  /* The last crumb is the current page: text-colored, non-link */
+  .breadcrumb [aria-current="page"] {
+    padding-inline: var(--sui-space-2);
+    color: var(--sui-text);
+    font-weight: var(--sui-weight-semibold);
+  }
+
+  /* ---- Steps / stepper ------------------------------------------------ */
+  /* On <ol class="steps">. Each <li> is a step; state via
+     data-state="done|current|todo". Numbers from a CSS counter. */
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sui-space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: sui-step;
+    --sui-step-marker: 2rem;
+  }
+  .steps > li {
+    counter-increment: sui-step;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--sui-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--sui-text-muted);
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+  }
+
+  /* Numbered circle marker (content is the counter) */
+  .steps > li::before {
+    content: counter(sui-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--sui-step-marker);
+    block-size: var(--sui-step-marker);
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-semibold);
+    line-height: 1;
+    color: var(--sui-text-muted);
+    background-color: var(--sui-surface);
+    border: 2px solid var(--sui-border-strong);
+    border-radius: var(--sui-radius-full);
+    transition: color var(--sui-transition), background-color var(--sui-transition),
+                border-color var(--sui-transition);
+  }
+
+  /* Connector line between markers (horizontal default) */
+  .steps > li:not(:last-child)::after {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 2px;
+    min-inline-size: var(--sui-space-4);
+    background-color: var(--sui-border);
+    transition: background-color var(--sui-transition);
+  }
+
+  /* State: todo (default) — muted, already styled above. */
+  .steps > li[data-state="todo"] { color: var(--sui-text-subtle); }
+
+  /* State: current — accent ring + accent text */
+  .steps > li[data-state="current"] {
+    color: var(--sui-accent);
+    font-weight: var(--sui-weight-semibold);
+  }
+  .steps > li[data-state="current"]::before {
+    color: var(--sui-accent);
+    border-color: var(--sui-accent);
+    background-color: var(--sui-accent-soft);
+  }
+
+  /* State: done — success fill with a check glyph, line filled through */
+  .steps > li[data-state="done"] { color: var(--sui-text); }
+  .steps > li[data-state="done"]::before {
+    content: "\2713"; /* ✓ */
+    color: var(--sui-text-on-accent);
+    background-color: var(--sui-success);
+    border-color: var(--sui-success);
+  }
+  .steps > li[data-state="done"]:not(:last-child)::after {
+    background-color: var(--sui-success);
+  }
+
+  /* Vertical orientation: stack steps, connector becomes a vertical line */
+  .steps[data-orient="vertical"] {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+  .steps[data-orient="vertical"] > li {
+    flex: 0 0 auto;
+    align-items: flex-start;
+    gap: var(--sui-space-3);
+    padding-block-end: var(--sui-space-5);
+  }
+  /* Re-stack the connector below the marker on its inline-start edge */
+  .steps[data-orient="vertical"] > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--sui-step-marker);
+    inset-inline-start: calc(var(--sui-step-marker) / 2 - 1px);
+    inline-size: 2px;
+    block-size: auto;
+    inset-block-end: 0;
+    min-inline-size: 0;
+  }
+  .steps[data-orient="vertical"] > li {
+    position: relative;
+  }
+  .steps[data-orient="vertical"] > li:last-child {
+    padding-block-end: 0;
+  }
+
+  /* ---- Toolbar -------------------------------------------------------- */
+  /* On <div role="toolbar" aria-label="...">. A wrapping cluster of grouped
+     controls with thin separators between logical groups. */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-2);
+    padding: var(--sui-space-2);
+    background-color: var(--sui-surface);
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius);
+    box-shadow: var(--sui-shadow-sm);
+  }
+
+  /* Thin vertical separator between logical groups */
+  .toolbar [role="separator"],
+  .toolbar [data-sep] {
+    align-self: stretch;
+    inline-size: 1px;
+    min-block-size: 1.5rem;
+    margin-inline: var(--sui-space-1);
+    background-color: var(--sui-border);
+    border: none;
+  }
+
+  /* Nested cluster keeps related controls tight */
+  .toolbar [role="group"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sui-space-1);
+  }
+
+  /* Push a trailing group to the far edge */
+  .toolbar [data-align="end"] {
+    margin-inline-start: auto;
+  }
+}

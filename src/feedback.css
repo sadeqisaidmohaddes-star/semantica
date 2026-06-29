@@ -1,0 +1,333 @@
+/* =========================================================================
+   FEEDBACK & STATUS — opt-in components for transient and ambient messaging.
+   Toasts, banners, empty states, progress bars, and a page loading bar.
+   Use these when native HTML has no element for the pattern; everything
+   themes through --sui-* tokens and respects reduced-motion preferences.
+   ========================================================================= */
+@layer components {
+  /* ---- Toast notifications ------------------------------------------- */
+  /* `.toast-region` is the fixed, click-through stack; each `.toast` is a
+     card that re-enables pointer events. Default pins to the bottom-end. */
+  .toast-region {
+    position: fixed;
+    inset-block-end: var(--sui-space-5);
+    inset-inline-end: var(--sui-space-5);
+    z-index: var(--sui-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-3);
+    inline-size: min(24rem, calc(100vw - 2 * var(--sui-space-5)));
+    max-block-size: calc(100vh - 2 * var(--sui-space-5));
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Position variants — `*-end` reverses stack order so new toasts (appended
+     to the DOM) appear nearest the anchored edge. */
+  .toast-region[data-position="top-end"] {
+    inset-block: var(--sui-space-5) auto;
+    inset-inline: auto var(--sui-space-5);
+  }
+  .toast-region[data-position="top-center"] {
+    inset-block: var(--sui-space-5) auto;
+    inset-inline: 0;
+    margin-inline: auto;
+    align-items: center;
+  }
+  .toast-region[data-position="bottom-end"] {
+    inset-block: auto var(--sui-space-5);
+    inset-inline: auto var(--sui-space-5);
+    flex-direction: column-reverse;
+  }
+
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sui-space-3);
+    padding: var(--sui-space-4);
+    background-color: var(--sui-surface);
+    color: var(--sui-text);
+    border: 1px solid var(--sui-border);
+    border-inline-start: 4px solid var(--sui-text-muted);
+    border-radius: var(--sui-radius);
+    box-shadow: var(--sui-shadow-md);
+    pointer-events: auto;
+    animation: sui-toast-in var(--sui-transition-slow) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Icon slot: a leading element marked aria-hidden by the author. */
+  .toast > [aria-hidden] {
+    flex: none;
+    line-height: var(--sui-leading-snug);
+  }
+
+  /* Message body takes the remaining space; tuck stray margins. */
+  .toast > .toast-body {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: var(--sui-text-sm);
+    line-height: var(--sui-leading-snug);
+  }
+  .toast > .toast-body > :is(strong, b):first-child { display: block; }
+  .toast > .toast-body > :last-child { margin-block-end: 0; }
+
+  /* Dismiss control: a real <button aria-label="Dismiss">. */
+  .toast > button[aria-label] {
+    flex: none;
+    appearance: none;
+    margin: calc(-1 * var(--sui-space-1)) calc(-1 * var(--sui-space-1)) auto auto;
+    padding: var(--sui-space-1);
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    font-size: var(--sui-text-base);
+    line-height: 1;
+    color: var(--sui-text-muted);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--sui-radius-sm);
+    cursor: pointer;
+    transition: color var(--sui-transition), background-color var(--sui-transition);
+  }
+  .toast > button[aria-label]:hover {
+    color: var(--sui-text);
+    background-color: var(--sui-surface-alt);
+  }
+
+  .toast[data-variant="info"]    { border-inline-start-color: var(--sui-accent);  background-color: color-mix(in srgb, var(--sui-accent) 7%, var(--sui-surface)); }
+  .toast[data-variant="success"] { border-inline-start-color: var(--sui-success); background-color: color-mix(in srgb, var(--sui-success) 9%, var(--sui-surface)); }
+  .toast[data-variant="warning"] { border-inline-start-color: var(--sui-warning); background-color: color-mix(in srgb, var(--sui-warning) 11%, var(--sui-surface)); }
+  .toast[data-variant="danger"]  { border-inline-start-color: var(--sui-danger);  background-color: color-mix(in srgb, var(--sui-danger) 8%, var(--sui-surface)); }
+
+  @keyframes sui-toast-in {
+    from { opacity: 0; transform: translateX(var(--sui-space-5)) scale(0.98); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  /* ---- Banner: full-width announcement strip ------------------------- */
+  /* Use on a <div role="region"> or <aside> spanning the viewport width. */
+  .banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-3);
+    inline-size: 100%;
+    padding-block: var(--sui-space-3);
+    padding-inline: var(--sui-space-5);
+    font-size: var(--sui-text-sm);
+    color: var(--sui-text);
+    background-color: var(--sui-surface-alt);
+    border-block-end: 1px solid var(--sui-border);
+  }
+
+  .banner > [aria-hidden] { flex: none; }
+
+  /* Message stretches; a wrapping element keeps actions inline-end. */
+  .banner > .banner-body {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+  }
+  .banner > .banner-body > :last-child { margin-block-end: 0; }
+
+  /* Actions + dismiss cluster sits at the inline-end. */
+  .banner > .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-2);
+    margin-inline-start: auto;
+  }
+  .banner > button[aria-label] {
+    flex: none;
+    appearance: none;
+    margin-inline-start: auto;
+    padding: var(--sui-space-1);
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    font-size: var(--sui-text-base);
+    line-height: 1;
+    color: inherit;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--sui-radius-sm);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--sui-transition), background-color var(--sui-transition);
+  }
+  .banner > button[aria-label]:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--sui-text) 8%, transparent);
+  }
+
+  /* When actions exist, a trailing dismiss button shouldn't double the gap. */
+  .banner > .banner-actions + button[aria-label] { margin-inline-start: 0; }
+
+  .banner[data-variant="info"] {
+    background-color: color-mix(in srgb, var(--sui-accent) 12%, var(--sui-surface));
+    border-block-end-color: color-mix(in srgb, var(--sui-accent) 30%, transparent);
+  }
+  .banner[data-variant="success"] {
+    background-color: color-mix(in srgb, var(--sui-success) 14%, var(--sui-surface));
+    border-block-end-color: color-mix(in srgb, var(--sui-success) 32%, transparent);
+  }
+  .banner[data-variant="warning"] {
+    background-color: color-mix(in srgb, var(--sui-warning) 18%, var(--sui-surface));
+    border-block-end-color: color-mix(in srgb, var(--sui-warning) 36%, transparent);
+  }
+  .banner[data-variant="danger"] {
+    background-color: color-mix(in srgb, var(--sui-danger) 12%, var(--sui-surface));
+    border-block-end-color: color-mix(in srgb, var(--sui-danger) 30%, transparent);
+  }
+
+  /* ---- Empty state --------------------------------------------------- */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sui-space-3);
+    padding-block: var(--sui-space-8);
+    padding-inline: var(--sui-space-5);
+    text-align: center;
+  }
+
+  /* Illustration / icon slot. */
+  .empty > [aria-hidden]:first-child {
+    font-size: var(--sui-text-3xl);
+    line-height: 1;
+    color: var(--sui-text-subtle);
+  }
+  .empty > [aria-hidden]:first-child > svg {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  .empty > :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-size: var(--sui-text-lg);
+  }
+
+  /* Descriptive copy stays muted and readable. */
+  .empty > p {
+    margin: 0;
+    max-inline-size: var(--sui-measure);
+    color: var(--sui-text-muted);
+  }
+
+  /* Optional action(s): give the trailing button/cluster a little air. */
+  .empty > :is(a, button, .cluster):last-child {
+    margin-block-start: var(--sui-space-2);
+  }
+
+  /* ---- Progress bar -------------------------------------------------- */
+  /* Themeable companion to native <progress>. Structure:
+       .progress-bar
+         > .progress-bar-label (optional: <span> + <span>)
+         > [role="progressbar"]   (the track; --value drives the fill)        */
+  .progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-1);
+    inline-size: 100%;
+  }
+
+  /* Label row: name on the inline-start, value on the inline-end. */
+  .progress-bar > .progress-bar-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sui-space-3);
+    font-size: var(--sui-text-sm);
+    color: var(--sui-text-muted);
+  }
+  .progress-bar > .progress-bar-label > :last-child {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--sui-weight-medium);
+    color: var(--sui-text);
+  }
+
+  /* Track. */
+  .progress-bar > [role="progressbar"] {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: 0.6rem;
+    background-color: var(--sui-surface-alt);
+    border-radius: var(--sui-radius-full);
+    overflow: hidden;
+  }
+
+  /* Fill: width is driven by the --value custom property (a percentage),
+     falling back to 0% so an unset bar reads as empty. */
+  .progress-bar > [role="progressbar"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--value, 0%);
+    background-color: var(--sui-accent);
+    border-radius: inherit;
+    transition: inline-size var(--sui-transition-slow);
+  }
+
+  .progress-bar[data-variant="success"] > [role="progressbar"]::before { background-color: var(--sui-success); }
+  .progress-bar[data-variant="warning"] > [role="progressbar"]::before { background-color: var(--sui-warning); }
+  .progress-bar[data-variant="danger"]  > [role="progressbar"]::before { background-color: var(--sui-danger); }
+
+  /* Sizes. */
+  .progress-bar[data-size="sm"] > [role="progressbar"] { block-size: 0.35rem; }
+  .progress-bar[data-size="lg"] > [role="progressbar"] { block-size: 0.9rem; }
+
+  /* Indeterminate: a sweeping segment loops across the track. The author
+     omits aria-valuenow on the progressbar for correct semantics. */
+  .progress-bar[data-indeterminate] > [role="progressbar"]::before {
+    inline-size: 35%;
+    transition: none;
+    animation: sui-progress-sweep 1.4s ease-in-out infinite;
+  }
+
+  @keyframes sui-progress-sweep {
+    0%   { inset-inline-start: -35%; }
+    100% { inset-inline-start: 100%; }
+  }
+
+  /* ---- Loading bar: thin page-top indeterminate indicator ------------ */
+  .loading-bar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--sui-z-toast);
+    block-size: 3px;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--sui-accent) 18%, transparent);
+    pointer-events: none;
+  }
+  .loading-bar::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--sui-accent),
+      color-mix(in srgb, var(--sui-accent) 40%, transparent)
+    );
+    animation: sui-loading-sweep 1.1s ease-in-out infinite;
+  }
+
+  @keyframes sui-loading-sweep {
+    0%   { inset-inline-start: -40%; }
+    100% { inset-inline-start: 100%; }
+  }
+
+  /* ---- Reduced motion: drop sweeping/looping animations -------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .toast { animation: none; }
+    .progress-bar[data-indeterminate] > [role="progressbar"]::before {
+      animation: none;
+      inline-size: 100%;
+      opacity: 0.5;
+    }
+    .loading-bar::before { animation: none; inline-size: 100%; }
+  }
+}

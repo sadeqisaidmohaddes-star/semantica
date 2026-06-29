@@ -1,0 +1,38 @@
+{
+  "name": "semantica",
+  "version": "0.1.0",
+  "description": "A semantic-HTML-first CSS library. Style native HTML beautifully with zero classes, then reach for opt-in components when you need them.",
+  "type": "module",
+  "main": "dist/semantica.css",
+  "style": "dist/semantica.css",
+  "exports": {
+    ".": "./dist/semantica.css",
+    "./min": "./dist/semantica.min.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "css",
+    "semantic-html",
+    "classless",
+    "ui-library",
+    "framework",
+    "design-system",
+    "dark-mode",
+    "accessibility"
+  ],
+  "author": "",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ]
+}

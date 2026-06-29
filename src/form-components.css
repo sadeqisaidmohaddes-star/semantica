@@ -1,0 +1,394 @@
+/* =========================================================================
+   FORM COMPONENTS — opt-in classes for form patterns native HTML lacks.
+   Build on the classless inputs in forms.css; never restyle bare inputs.
+   Components: .field, .input-group, .search, .segmented, .rating
+   ========================================================================= */
+@layer components {
+  /* ---- Field: label + control + help + error wrapper ----------------- */
+  /* A predictable vertical layout for a single form field. The label,
+     control, help text, and error message stack with a consistent gap.
+     Help text: <small> or [data-help]. Error: [data-error]/role="alert". */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-1);
+    margin-block-start: var(--sui-space-4);
+  }
+
+  /* The label is the structural anchor; reset the classless bottom margin
+     so the flex gap is the single source of vertical spacing. */
+  .field > label {
+    margin-block-end: 0;
+    color: var(--sui-text);
+  }
+
+  /* Optional inline hint shown beside the label (e.g. "Optional"). */
+  .field > label [data-optional] {
+    margin-inline-start: var(--sui-space-1);
+    font-weight: var(--sui-weight-normal);
+    color: var(--sui-text-subtle);
+  }
+
+  /* Required marker on the label. */
+  .field[data-required] > label::after {
+    content: "*";
+    margin-inline-start: var(--sui-space-1);
+    color: var(--sui-danger);
+  }
+
+  /* Help text: muted, small, sits under the control. The classless
+     `input + small` rule adds its own top margin — neutralize it here so
+     the field's flex gap governs spacing. */
+  .field [data-help],
+  .field > small:not([data-error]) {
+    margin-block-start: 0;
+    font-size: var(--sui-text-sm);
+    line-height: var(--sui-leading-snug);
+    color: var(--sui-text-muted);
+  }
+
+  /* Error message: hidden until the field is flagged invalid. */
+  .field [data-error] {
+    display: none;
+    align-items: center;
+    gap: var(--sui-space-1);
+    margin-block-start: 0;
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+    line-height: var(--sui-leading-snug);
+    color: var(--sui-danger);
+  }
+  .field [data-error]::before {
+    content: "";
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    background-color: currentColor;
+    /* Alert-circle glyph; tinted via background-color through the mask. */
+    -webkit-mask: var(--sui-field-error-icon) center / contain no-repeat;
+    mask: var(--sui-field-error-icon) center / contain no-repeat;
+  }
+
+  /* Reveal the error when the field is explicitly invalid, or when it
+     contains a control the user has left in an invalid state. */
+  .field[data-invalid] [data-error],
+  .field:has(:user-invalid) [data-error] {
+    display: flex;
+  }
+
+  /* Emphasize the offending control. The classless :user-invalid rule
+     already reddens self-validated controls; this also covers fields
+     flagged programmatically via [data-invalid]. */
+  .field[data-invalid] :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
+    border-color: var(--sui-danger);
+  }
+  .field[data-invalid] :is(input, textarea, select):focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sui-danger) 30%, transparent);
+  }
+
+  /* ---- Input group: joined control + addons -------------------------- */
+  /* Glue a control to static text addons ("https://", "@") and/or
+     <button>s so they share one border. Radius only on the outer ends. */
+  .input-group {
+    display: flex;
+    align-items: stretch;
+    inline-size: 100%;
+    border: 1px solid var(--sui-border-strong);
+    border-radius: var(--sui-radius);
+    background-color: var(--sui-surface);
+    transition: border-color var(--sui-transition), box-shadow var(--sui-transition);
+  }
+
+  /* Strip the inner borders/radii/shadows; the wrapper owns them. */
+  .input-group > * {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+  }
+
+  /* Controls flex to fill; their default focus ring is suppressed in
+     favor of the unified :focus-within ring on the wrapper. */
+  .input-group > :is(input, select, textarea) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    background-color: transparent;
+  }
+  .input-group > :is(input, select, textarea):focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Static addons (prefix/suffix text or icon). */
+  .input-group > .addon,
+  .input-group > :is(span, div):not([class]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sui-space-1);
+    padding-inline: var(--sui-space-3);
+    color: var(--sui-text-muted);
+    background-color: var(--sui-surface-alt);
+    font-size: var(--sui-text-sm);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* Button addons keep their own fill but lose joins/radius. */
+  .input-group > :is(button, .button) {
+    flex: none;
+  }
+
+  /* Separators between segments. */
+  .input-group > * + * {
+    border-inline-start: 1px solid var(--sui-border);
+  }
+
+  /* Round only the outer ends (logical, so it flips for RTL). */
+  .input-group > :first-child {
+    border-start-start-radius: var(--sui-radius);
+    border-end-start-radius: var(--sui-radius);
+  }
+  .input-group > :last-child {
+    border-start-end-radius: var(--sui-radius);
+    border-end-end-radius: var(--sui-radius);
+  }
+
+  /* One unified focus ring for the whole group. */
+  .input-group:focus-within {
+    border-color: var(--sui-accent);
+    box-shadow: 0 0 0 3px var(--sui-focus-ring);
+  }
+
+  /* Mirror the invalid treatment when wrapped in an invalid field. */
+  .field[data-invalid] .input-group,
+  .input-group:has(:user-invalid) {
+    border-color: var(--sui-danger);
+  }
+  .field[data-invalid] .input-group:focus-within,
+  .input-group:has(:user-invalid):focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sui-danger) 30%, transparent);
+  }
+
+  /* ---- Search: input[type=search] with leading magnifier ------------- */
+  /* Intended inside <form role="search">. Also composes in .input-group. */
+  .search {
+    background-image: var(--sui-search-icon);
+    background-repeat: no-repeat;
+    background-position: left var(--sui-space-3) center;
+    background-size: 1.1em;
+    padding-inline-start: var(--sui-space-6);
+  }
+  /* Flip the icon to the trailing edge under RTL. */
+  .search:dir(rtl) {
+    background-position: right var(--sui-space-3) center;
+  }
+
+  /* Tidy up the native clear/decoration affordances. */
+  .search::-webkit-search-cancel-button {
+    appearance: none;
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    cursor: pointer;
+    background-color: var(--sui-text-subtle);
+    -webkit-mask: var(--sui-search-clear-icon) center / contain no-repeat;
+    mask: var(--sui-search-clear-icon) center / contain no-repeat;
+  }
+
+  /* Inside an input-group the wrapper owns the inline-start padding, so
+     pull the icon flush and keep just enough room for the glyph. */
+  .input-group > .search {
+    padding-inline-start: var(--sui-space-6);
+    background-position: left var(--sui-space-3) center;
+  }
+
+  /* ---- Segmented control: radios styled as a pill switcher ----------- */
+  /* <div class="segmented" role="radiogroup"> with repeated
+     <label><input type="radio" name="…">Text</label> children. */
+  .segmented {
+    display: inline-flex;
+    gap: var(--sui-space-1);
+    padding: var(--sui-space-1);
+    background-color: var(--sui-surface-alt);
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius-lg);
+  }
+
+  /* Each segment is a label wrapping a visually-hidden radio. */
+  .segmented > label {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sui-space-2);
+    margin-block-end: 0;
+    padding: var(--sui-space-1) var(--sui-space-4);
+    border-radius: calc(var(--sui-radius-lg) - var(--sui-space-1));
+    font-size: var(--sui-text-sm);
+    font-weight: var(--sui-weight-medium);
+    color: var(--sui-text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--sui-transition), background-color var(--sui-transition),
+                box-shadow var(--sui-transition);
+  }
+
+  /* Hide the real radio but keep it in the a11y tree and focusable. */
+  .segmented > label > input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    appearance: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .segmented > label:hover {
+    color: var(--sui-text);
+  }
+
+  /* Checked segment: elevated surface highlight against the track. */
+  .segmented > label:has(input:checked) {
+    color: var(--sui-text);
+    background-color: var(--sui-surface);
+    box-shadow: var(--sui-shadow-sm);
+  }
+
+  /* Keyboard focus ring on the label (the input fills it). */
+  .segmented > label:has(input:focus-visible) {
+    outline: 2px solid var(--sui-accent);
+    outline-offset: 2px;
+  }
+
+  /* Accent variant: checked segment fills with the brand color. */
+  .segmented[data-variant="accent"] > label:has(input:checked) {
+    color: var(--sui-text-on-accent);
+    background-color: var(--sui-accent);
+  }
+
+  /* Size option. */
+  .segmented[data-size="sm"] > label {
+    padding: var(--sui-space-1) var(--sui-space-3);
+    font-size: var(--sui-text-xs);
+  }
+
+  /* Stretch to fill its container when asked. */
+  .segmented[data-block] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* ---- Rating: reverse-order radios that fill as a star row ---------- */
+  /* <fieldset class="rating"> with a <legend> and, in source order from
+     highest value to lowest, repeated <input type="radio"> + <label>.
+     The reverse order lets a CSS sibling selector light the hovered/
+     checked star and everything to its inline-start. */
+  fieldset.rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--sui-space-1);
+    padding: var(--sui-space-1) var(--sui-space-2);
+    border: none;
+    /* Override the classless fieldset border/padding. */
+  }
+
+  fieldset.rating > legend {
+    /* Keep the legend in the a11y tree but out of the star row; authors
+       may also add .sr-only. Float it out of the reversed flex flow. */
+    float: left;
+    inline-size: 100%;
+    padding-inline: 0;
+    margin-block-end: var(--sui-space-1);
+    font-size: var(--sui-text-sm);
+  }
+
+  /* Visually hide the radios but keep them operable & in the a11y tree. */
+  fieldset.rating > input[type="radio"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Each star is a label tied to its radio. */
+  fieldset.rating > label {
+    margin-block-end: 0;
+    padding: 0;
+    line-height: 1;
+    font-size: var(--sui-text-xl);
+    color: var(--sui-border-strong);
+    cursor: pointer;
+    transition: color var(--sui-transition), transform var(--sui-transition);
+  }
+  fieldset.rating > label::before {
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    background-color: currentColor;
+    -webkit-mask: var(--sui-star-icon) center / contain no-repeat;
+    mask: var(--sui-star-icon) center / contain no-repeat;
+  }
+
+  /* Hide any accessible text node inside the label (e.g. "3 stars") while
+     keeping it for screen readers. Authors put real words here. */
+  fieldset.rating > label > .sr-only,
+  fieldset.rating > label > .visually-hidden {
+    /* handled by the utilities layer; nothing to do, listed for clarity */
+  }
+
+  /* Checked star + all to its inline-start (later in DOM, reversed row). */
+  fieldset.rating > input[type="radio"]:checked ~ label {
+    color: var(--sui-warning);
+  }
+
+  /* Hover preview: light the hovered star and the rest of the row to its
+     inline-start, overriding the checked color while pointing. */
+  fieldset.rating:not([data-readonly]):hover > label {
+    color: var(--sui-border-strong);
+  }
+  fieldset.rating:not([data-readonly]) > label:hover,
+  fieldset.rating:not([data-readonly]) > label:hover ~ label {
+    color: var(--sui-warning);
+    transform: scale(1.08);
+  }
+
+  /* Keyboard focus ring on the star whose radio is focused. */
+  fieldset.rating > input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--sui-accent);
+    outline-offset: 2px;
+    border-radius: var(--sui-radius-sm);
+  }
+
+  /* Read-only display mode: show the value, block interaction. */
+  fieldset.rating[data-readonly] > label {
+    cursor: default;
+    pointer-events: none;
+  }
+  fieldset.rating[data-readonly] {
+    pointer-events: none;
+  }
+
+  /* ---- Inline SVG assets (data URIs) for the components above -------- */
+  /* Declared on the layer root so each component can reference them via
+     the cascade; they carry no color of their own (used as masks/imgs). */
+  .field,
+  .search,
+  fieldset.rating {
+    /* Magnifier (stroke uses the muted gray literal, mirroring the
+       select chevron in forms.css). */
+    --sui-search-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>');
+    --sui-search-clear-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke="black" stroke-width="2.5" stroke-linecap="round"/></svg>');
+    --sui-star-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26 6.86.62-5.18 4.54 1.55 6.72L12 16.9l-6.13 3.84 1.55-6.72L2.24 8.88l6.86-.62z" fill="black"/></svg>');
+    --sui-field-error-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5a1 1 0 011 1v5a1 1 0 01-2 0V8a1 1 0 011-1zm0 10a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" fill="black"/></svg>');
+  }
+}

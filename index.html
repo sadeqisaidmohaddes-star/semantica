@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semantica — a semantic-HTML-first CSS library</title>
+  <meta name="description" content="Style native semantic HTML beautifully with zero classes, then reach for opt-in components when you need them." />
+  <link rel="stylesheet" href="dist/semantica.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <a href="#top">Semantica</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="components.html">Gallery →</a></li>
+      </ul>
+    </nav>
+    <button type="button" data-variant="ghost" data-size="sm" id="theme-toggle" aria-label="Toggle color theme">
+      <span aria-hidden="true" id="theme-icon">🌙</span> Theme
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="top">
+      <p><span class="badge" data-variant="accent" data-dot>v0.1.0</span></p>
+      <h1>Write semantic HTML. Get a polished UI.</h1>
+      <p class="text-lg text-muted">
+        Semantica styles native HTML elements directly — no classes required. When you
+        need a pattern HTML doesn't have an element for, opt into a small set of
+        components and utilities. Dark mode, accessibility, and responsiveness are built in.
+      </p>
+      <p class="cluster">
+        <a class="button" href="#typography">See it in action</a>
+        <a class="button" data-variant="outline" href="#install">Install</a>
+      </p>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>Drop in the stylesheet and start writing HTML:</p>
+      <pre><code>&lt;link rel="stylesheet" href="dist/semantica.css"&gt;</code></pre>
+      <p>Or via npm:</p>
+      <pre><code>npm install semantica
+/* then */ @import "semantica";</code></pre>
+      <aside class="callout" data-variant="info">
+        <span aria-hidden="true">💡</span>
+        <div>
+          <strong>Classless by default.</strong>
+          Everything in the Typography, Forms, and Data sections below uses
+          <em>plain HTML with no classes</em>. View source to confirm.
+        </div>
+      </aside>
+    </section>
+
+    <section id="typography">
+      <h2>Typography</h2>
+      <p>
+        Body copy is set at a comfortable measure with a fluid type scale that adapts to
+        the viewport. You get <strong>strong</strong>, <em>emphasis</em>,
+        <a href="#typography">links</a>, <code>inline code</code>, <mark>highlights</mark>,
+        <abbr title="Cascading Style Sheets">CSS</abbr> abbreviations,
+        <kbd>Ctrl</kbd> + <kbd>K</kbd> keys, <del>strikethrough</del>, and
+        <small>small print</small> — all from raw tags.
+      </p>
+
+      <h3>Headings cascade in scale</h3>
+      <h4>Fourth-level heading</h4>
+      <h5>Fifth-level heading</h5>
+      <h6>Sixth-level heading (eyebrow style)</h6>
+
+      <blockquote>
+        Good design is as little design as possible.
+        <cite>Dieter Rams</cite>
+      </blockquote>
+
+      <h3>Lists</h3>
+      <ul>
+        <li>Unordered lists with tidy markers</li>
+        <li>
+          Nesting tucks in neatly
+          <ul>
+            <li>Second level</li>
+            <li>Second level</li>
+          </ul>
+        </li>
+        <li>And keeps consistent rhythm</li>
+      </ul>
+
+      <dl>
+        <dt>Classless</dt>
+        <dd>Semantic tags styled directly, no markup changes needed.</dd>
+        <dt>Themeable</dt>
+        <dd>Every value is a CSS custom property you can override.</dd>
+      </dl>
+
+      <figure>
+        <pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+        <figcaption>Code blocks scroll horizontally and keep their formatting.</figcaption>
+      </figure>
+    </section>
+
+    <section id="forms">
+      <h2>Forms</h2>
+      <p>Native form controls, restyled consistently — still just <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and friends.</p>
+
+      <form onsubmit="event.preventDefault()">
+        <div class="grid" data-min="sm">
+          <p>
+            <label for="name">Full name</label>
+            <input id="name" type="text" placeholder="Ada Lovelace" />
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="ada@example.com" required />
+            <small>We'll never share it.</small>
+          </p>
+        </div>
+
+        <p>
+          <label for="role">Role</label>
+          <select id="role">
+            <option>Engineer</option>
+            <option>Designer</option>
+            <option>Product</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="bio">Bio</label>
+          <textarea id="bio" placeholder="A few words about you…"></textarea>
+        </p>
+
+        <fieldset>
+          <legend>Preferences</legend>
+          <p><label><input type="checkbox" checked /> Email me product updates</label></p>
+          <p><label><input type="checkbox" /> Enable beta features</label></p>
+          <p>
+            <label><input type="radio" name="plan" checked /> Monthly</label>
+            <label><input type="radio" name="plan" /> Annual</label>
+          </p>
+          <p class="cluster">
+            <label for="toggle">Dark dashboard</label>
+            <input id="toggle" class="switch" type="checkbox" role="switch" />
+          </p>
+        </fieldset>
+
+        <p>
+          <label for="volume">Volume</label>
+          <input id="volume" type="range" min="0" max="100" value="60" />
+        </p>
+
+        <p class="cluster">
+          <button type="submit">Save changes</button>
+          <button type="reset">Reset</button>
+          <button type="button" data-variant="ghost">Cancel</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="components">
+      <h2>Components</h2>
+
+      <h3>Buttons</h3>
+      <p class="cluster">
+        <button>Primary</button>
+        <button data-variant="secondary">Secondary</button>
+        <button data-variant="outline">Outline</button>
+        <button data-variant="ghost">Ghost</button>
+        <button data-variant="danger">Danger</button>
+        <button data-variant="success">Success</button>
+      </p>
+      <p class="cluster">
+        <button data-size="sm">Small</button>
+        <button>Default</button>
+        <button data-size="lg">Large</button>
+        <button disabled>Disabled</button>
+        <button><span class="spinner"></span> Loading</button>
+      </p>
+      <p>
+        <span class="button-group">
+          <button data-variant="secondary">Day</button>
+          <button data-variant="secondary">Week</button>
+          <button data-variant="secondary">Month</button>
+        </span>
+      </p>
+
+      <h3>Badges</h3>
+      <p class="cluster">
+        <span class="badge">Default</span>
+        <span class="badge" data-variant="accent">Accent</span>
+        <span class="badge" data-variant="success" data-dot>Online</span>
+        <span class="badge" data-variant="warning">Warning</span>
+        <span class="badge" data-variant="danger">Error</span>
+        <span class="badge" data-variant="solid">Solid</span>
+      </p>
+
+      <h3>Cards</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>Classless core</h4>
+          <p>Semantic elements are styled the moment the stylesheet loads.</p>
+          <footer>No classes needed</footer>
+        </article>
+        <a class="card" href="#components">
+          <h4>Interactive card ↗</h4>
+          <p>Wrap a card in an anchor and it lifts on hover automatically.</p>
+          <footer>Hover me</footer>
+        </a>
+        <article class="card">
+          <h4>Composable</h4>
+          <p>Cards stretch to equal height inside the responsive grid.</p>
+          <footer><span class="badge" data-variant="accent">New</span></footer>
+        </article>
+      </div>
+
+      <h3>Callouts</h3>
+      <div class="stack">
+        <aside class="callout" data-variant="info"><span aria-hidden="true">ℹ️</span><div><strong>Heads up.</strong> This is an informational note.</div></aside>
+        <aside class="callout" data-variant="success"><span aria-hidden="true">✅</span><div><strong>Success.</strong> Your changes were saved.</div></aside>
+        <aside class="callout" data-variant="warning"><span aria-hidden="true">⚠️</span><div><strong>Careful.</strong> This action needs review.</div></aside>
+        <aside class="callout" data-variant="danger"><span aria-hidden="true">⛔</span><div><strong>Error.</strong> Something went wrong.</div></aside>
+      </div>
+
+      <h3>Tabs</h3>
+      <div role="tablist" aria-label="Example tabs">
+        <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Overview</button>
+        <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">Details</button>
+        <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">Activity</button>
+      </div>
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <p>Tabs are driven by ARIA attributes. A tiny script toggles <code>aria-selected</code>.</p>
+      </div>
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <p>The styling responds to <code>aria-selected="true"</code> — accessible by construction.</p>
+      </div>
+      <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+        <p>Keyboard arrow keys move between tabs.</p>
+      </div>
+
+      <h3>Disclosure & dialog</h3>
+      <details>
+        <summary>What does “classless” mean?</summary>
+        <p>It means the library targets element selectors (<code>h1</code>, <code>table</code>, <code>input</code>…) so well-structured HTML is styled without any class attributes.</p>
+      </details>
+      <details>
+        <summary>Can I theme it?</summary>
+        <p>Yes — override any <code>--sui-*</code> custom property on <code>:root</code> or any scope.</p>
+      </details>
+
+      <p class="mt-4">
+        <button type="button" data-variant="secondary" id="open-dialog">Open dialog</button>
+      </p>
+      <dialog id="demo-dialog">
+        <h3>Native &lt;dialog&gt;</h3>
+        <p>This is the browser's built-in modal, styled by Semantica including the backdrop.</p>
+        <form method="dialog" class="cluster" data-justify="end">
+          <button data-variant="ghost" value="cancel">Cancel</button>
+          <button value="ok">Got it</button>
+        </form>
+      </dialog>
+
+      <h3>Tooltip, avatar & progress</h3>
+      <p class="cluster">
+        <button data-tooltip="Hello from a CSS tooltip!" data-variant="secondary">Hover me</button>
+        <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' font-size='18' fill='white' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'%3EAL%3C/text%3E%3C/svg%3E" alt="Avatar" />
+        <progress value="70" max="100">70%</progress>
+      </p>
+    </section>
+
+    <section id="data">
+      <h2>Data tables</h2>
+      <table>
+        <caption>Library size by file (gzipped estimate)</caption>
+        <thead>
+          <tr><th scope="col">Module</th><th scope="col">Purpose</th><th scope="col">Layer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>tokens.css</td><td>Design variables</td><td><span class="badge">tokens</span></td></tr>
+          <tr><td>base.css</td><td>Classless elements</td><td><span class="badge">base</span></td></tr>
+          <tr><td>components.css</td><td>Opt-in patterns</td><td><span class="badge" data-variant="accent">components</span></td></tr>
+          <tr><td>utilities.css</td><td>Escape hatches</td><td><span class="badge">utilities</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">Total</td><td>~12 KB gzip</td></tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Semantica — MIT licensed. Built with semantic HTML and CSS cascade layers.</p>
+  </footer>
+
+  <script>
+    // --- Theme toggle (persisted) ---
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      const saved = localStorage.getItem("sui-theme");
+      if (saved) root.setAttribute("data-theme", saved);
+      const sync = () => { icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; };
+      sync();
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("sui-theme", next);
+        sync();
+      });
+    })();
+
+    // --- Accessible tabs ---
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const select = (tab) => {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", String(selected));
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+        });
+        tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(tab));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+          if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+        });
+      });
+    })();
+
+    // --- Dialog ---
+    (function () {
+      const dialog = document.getElementById("demo-dialog");
+      document.getElementById("open-dialog").addEventListener("click", () => dialog.showModal());
+    })();
+  </script>
+</body>
+</html>
