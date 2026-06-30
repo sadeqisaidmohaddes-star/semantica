@@ -4,6 +4,8 @@ A **semantic-HTML-first CSS library**. Write plain, well-structured HTML and it
 looks polished with *zero classes*. When you need a pattern HTML has no element
 for, opt into a small, predictable set of components and utilities.
 
+**[Explore the live showcase](https://sadeqisaidmohaddes-star.github.io/semantica/)**
+
 - 🎯 **Classless core** — `<h1>`, `<table>`, `<form>`, `<nav>`, `<dialog>` and friends are styled directly.
 - 🌗 **Dark mode** — automatic via `prefers-color-scheme`, or force it with `data-theme`.
 - 🎨 **Fully themeable** — every value is a `--sui-*` custom property you can override.
