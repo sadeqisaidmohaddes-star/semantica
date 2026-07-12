@@ -711,6 +711,18 @@
     background-image: radial-gradient(circle, white 38%, transparent 42%);
   }
 
+  /* Forced-colors (Windows High Contrast): the browser drops the
+     background-image checkmark above, leaving checked/unchecked
+     indistinguishable. Fall back to the native control, which HCM already
+     knows how to render legibly. */
+  @media (forced-colors: active) {
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: auto;
+      forced-color-adjust: auto;
+    }
+  }
+
   /* ---- Range ---------------------------------------------------------- */
   input[type="range"] {
     appearance: none;
@@ -1265,6 +1277,17 @@
   }
   .switch:checked { background-color: var(--sui-accent); }
   .switch:checked::after { transform: translateX(1.1rem); }
+
+  /* Forced-colors (Windows High Contrast): author background-color is
+     collapsed to a single system color regardless of :checked, so the only
+     remaining signal is thumb position. Fall back to the native checkbox
+     render, which HCM draws with a legible checked/unchecked state. */
+  @media (forced-colors: active) {
+    .switch {
+      appearance: auto;
+      forced-color-adjust: auto;
+    }
+  }
 
   /* ---- Avatar --------------------------------------------------------- */
   .avatar {
@@ -2991,6 +3014,22 @@
     pointer-events: none;
   }
 
+  /* Forced-colors (Windows High Contrast): the star swatch is a
+     mask-image filled with `currentColor`, and forced-colors collapses
+     that authored color to one system value regardless of checked state —
+     the underlying radio has no native fallback shape to lean on (it's
+     visually hidden), so opt the swatch out of forced-colors normalization
+     and paint it with system-color keywords instead. */
+  @media (forced-colors: active) {
+    fieldset.rating > label::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    fieldset.rating > input[type="radio"]:checked ~ label::before {
+      background-color: Highlight;
+    }
+  }
+
   /* ---- Inline SVG assets (data URIs) for the components above -------- */
   /* Declared on the layer root so each component can reference them via
      the cascade; they carry no color of their own (used as masks/imgs). */
@@ -3413,8 +3452,62 @@
     .hide-desktop { display: none !important; }
   }
 
-  /* Respect users who hide content from print */
+  /* ---- Print ----------------------------------------------------------
+     Ink-friendly output: force the light palette even under dark mode
+     (OS preference or [data-theme="dark"]), drop shadows/transitions/
+     animation, hide chrome that means nothing on paper, and keep cards/
+     tables/quotes from splitting across a page break. */
   @media print {
     .no-print { display: none !important; }
+
+    /* Re-declaring these tokens here wins over the dark-theme rules in
+       tokens.css regardless of selector specificity, because @layer order
+       (utilities > tokens) decides the cascade, not specificity. */
+    :root,
+    :root[data-theme="dark"] {
+      --sui-bg:            #ffffff;
+      --sui-surface:       #ffffff;
+      --sui-surface-alt:   var(--sui-gray-100);
+      --sui-border:        var(--sui-gray-200);
+      --sui-border-strong: var(--sui-gray-300);
+      --sui-text:          var(--sui-gray-900);
+      --sui-text-muted:    var(--sui-gray-500);
+      --sui-text-subtle:   var(--sui-gray-400);
+      --sui-code-bg:       var(--sui-gray-100);
+      --sui-code-text:     var(--sui-gray-800);
+      --sui-mark-bg:       #fef08a;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      transition: none !important;
+      animation: none !important;
+      backdrop-filter: none !important;
+    }
+
+    /* Interactive-only chrome: nothing to click on paper. */
+    nav,
+    .toast-region,
+    .skip-link,
+    dialog,
+    .menu,
+    .popover-card,
+    .drawer,
+    [role="tablist"],
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"] {
+      display: none !important;
+    }
+
+    /* Don't let a block split across a page break. */
+    .card,
+    table,
+    blockquote {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
   }
 }

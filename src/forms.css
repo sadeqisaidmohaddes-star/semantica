@@ -100,6 +100,18 @@
     background-image: radial-gradient(circle, white 38%, transparent 42%);
   }
 
+  /* Forced-colors (Windows High Contrast): the browser drops the
+     background-image checkmark above, leaving checked/unchecked
+     indistinguishable. Fall back to the native control, which HCM already
+     knows how to render legibly. */
+  @media (forced-colors: active) {
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: auto;
+      forced-color-adjust: auto;
+    }
+  }
+
   /* ---- Range ---------------------------------------------------------- */
   input[type="range"] {
     appearance: none;
