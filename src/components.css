@@ -255,6 +255,17 @@
   .switch:checked { background-color: var(--sui-accent); }
   .switch:checked::after { transform: translateX(1.1rem); }
 
+  /* Forced-colors (Windows High Contrast): author background-color is
+     collapsed to a single system color regardless of :checked, so the only
+     remaining signal is thumb position. Fall back to the native checkbox
+     render, which HCM draws with a legible checked/unchecked state. */
+  @media (forced-colors: active) {
+    .switch {
+      appearance: auto;
+      forced-color-adjust: auto;
+    }
+  }
+
   /* ---- Avatar --------------------------------------------------------- */
   .avatar {
     inline-size: 2.5rem;

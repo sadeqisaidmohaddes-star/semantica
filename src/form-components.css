@@ -378,6 +378,22 @@
     pointer-events: none;
   }
 
+  /* Forced-colors (Windows High Contrast): the star swatch is a
+     mask-image filled with `currentColor`, and forced-colors collapses
+     that authored color to one system value regardless of checked state —
+     the underlying radio has no native fallback shape to lean on (it's
+     visually hidden), so opt the swatch out of forced-colors normalization
+     and paint it with system-color keywords instead. */
+  @media (forced-colors: active) {
+    fieldset.rating > label::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    fieldset.rating > input[type="radio"]:checked ~ label::before {
+      background-color: Highlight;
+    }
+  }
+
   /* ---- Inline SVG assets (data URIs) for the components above -------- */
   /* Declared on the layer root so each component can reference them via
      the cascade; they carry no color of their own (used as masks/imgs). */
